@@ -6,6 +6,10 @@ function Toggle(props) {
     <Switch
       checked={props.isActive}
       onChange={props.onToggle}
+      onColor="#e34b5f"
+      offColor="#555665"
+      uncheckedIcon={false}
+      checkedIcon={false}
     />
   )
 }

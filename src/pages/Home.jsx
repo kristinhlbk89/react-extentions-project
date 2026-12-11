@@ -34,33 +34,39 @@ function Home() {
   }
 
   return (
-    <div>
-      <h1>Extensions</h1>
+    <div className="home">
+      <div className="header">
+        <h1>Extensions</h1>
 
-      <Button label="All" onClick={() => setFilter('All')} />
-      <Button label="Active" onClick={() => setFilter('Active')} />
-      <Button label="Inactive" onClick={() => setFilter('Inactive')} />
+        <div className="filters">
+          <Button label="All" active={filter === 'All'} onClick={() => setFilter('All')} />
+<Button label="Active" active={filter === 'Active'} onClick={() => setFilter('Active')} />
+<Button label="Inactive" active={filter === 'Inactive'} onClick={() => setFilter('Inactive')} />
+        </div>
+      </div>
 
-      {extensions
-        .filter((extension) => {
-          if (filter === 'Active') {
-            return extension.isActive === true
-          }
+      <div className="extensions-list">
+        {extensions
+          .filter((extension) => {
+            if (filter === 'Active') {
+              return extension.isActive === true
+            }
 
-          if (filter === 'Inactive') {
-            return extension.isActive === false
-          }
+            if (filter === 'Inactive') {
+              return extension.isActive === false
+            }
 
-          return true
-        })
-        .map((extension) => (
-          <Card
-            extension={extension}
-            key={extension.id}
-            onToggle={handleToggle}
-            onRemove={handleRemove}
-          />
-        ))}
+            return true
+          })
+          .map((extension) => (
+            <Card
+              extension={extension}
+              key={extension.id}
+              onToggle={handleToggle}
+              onRemove={handleRemove}
+            />
+          ))}
+      </div>
     </div>
   )
 }
